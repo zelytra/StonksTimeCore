@@ -11,10 +11,12 @@ import com.github.timepsilon.utils.TimeUtils;
 import dev.ithundxr.createnumismatics.Numismatics;
 import dev.ithundxr.createnumismatics.content.backend.BankAccount;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -23,6 +25,8 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerHeartTypeEvent;
+
+import javax.annotation.Nullable;
 
 import static com.github.timepsilon.enumextensions.ModHeartTypes.LIFELINK_HEART;
 import static com.github.timepsilon.stonksevent.lifelink.LifeLinkEffect.LIFELINK_DAMAGE;
@@ -93,7 +97,9 @@ public class SRELifeLink extends AbstractRandomStonksEvent {
 
     @SubscribeEvent
     public static void onEffectRemove(MobEffectEvent.Remove event) {
-        if (!(event.getEntity() instanceof Player player)) return;
+        if (!(event.getEntity() instanceof Player)) return;
+        // Only protect the lifelink effect: milk, totems, other events... must still be able to remove other effects
+        if (!isLifeLink(event.getEffect())) return;
         if (!StonksEventManager.isEventRunning(StonksEventType.LIFELINK)) return;
         event.setCanceled(true);
     }
@@ -101,16 +107,29 @@ public class SRELifeLink extends AbstractRandomStonksEvent {
     @SubscribeEvent
     public static void onEffectExpire(MobEffectEvent.Expired event) {
         if (!(event.getEntity() instanceof Player player)) return;
+        if (event.getEffectInstance() == null || !isLifeLink(event.getEffectInstance().getEffect())) return;
         if (!StonksEventManager.isEventRunning(StonksEventType.LIFELINK)) return;
+        if (getRemainingTicks() <= 0) return;
 
         applyToAll(player);
+        // applyToAll refreshed the expiring instance in place, but LivingEntity#tickEffects
+        // still removes it unless the Expired event is canceled
+        event.setCanceled(true);
+    }
+
+    private static boolean isLifeLink(@Nullable Holder<MobEffect> effect) {
+        return effect != null && effect.value() == ModMobEffects.LIFE_LINK.value();
+    }
+
+    private static int getRemainingTicks() {
+        return (int) (20*StonksEventManager.getCurrentEventsTimer().getOrDefault(StonksEventType.LIFELINK.getEvent(), 0f));
     }
 
     public static void applyToAll(Player player) {
         for (Player p : player.getServer().getPlayerList().getPlayers()) {
             p.addEffect(new MobEffectInstance(
                     ModMobEffects.LIFE_LINK,
-                    (int) (20*StonksEventManager.getCurrentEventsTimer().getOrDefault(StonksEventType.LIFELINK.getEvent(), 0f)),
+                    getRemainingTicks(),
                     0,
                     true,
                     true,
