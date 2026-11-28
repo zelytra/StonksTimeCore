@@ -23,8 +23,12 @@ public class SRESpeedUp extends AbstractRandomStonksEvent implements TickableSRE
         MinecraftServer server = player.getServer();
         if (server == null) return;
 
-        ServerTickRateManager tickManager = server.tickRateManager();
-        tickManager.setTickRate((float)(tickManager.tickrate()*getFactor()));
+        // Starting the event again only extends its duration: applying the factor twice would leave
+        // the tick rate modified forever, since onStop only reverts it once
+        if (!StonksEventManager.getCurrentEventsTimer().containsKey(this)) {
+            ServerTickRateManager tickManager = server.tickRateManager();
+            tickManager.setTickRate((float)(tickManager.tickrate()*getFactor()));
+        }
 
         StonksEventManager.addEvent(this, getDuration());
     }
