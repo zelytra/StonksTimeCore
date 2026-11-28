@@ -13,6 +13,7 @@ import dev.ithundxr.createnumismatics.content.backend.BankAccount;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -23,6 +24,9 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerHeartTypeEvent;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
+
+import javax.annotation.Nullable;
 
 import static com.github.timepsilon.enumextensions.ModHeartTypes.LIFELINK_HEART;
 import static com.github.timepsilon.stonksevent.lifelink.LifeLinkEffect.LIFELINK_DAMAGE;
@@ -42,9 +46,14 @@ public class SRELifeLink extends AbstractRandomStonksEvent {
     }
 
     @Override
-    public void onStop(Player player) {
+    public void onStop(@Nullable Player player) {
         StonksEventManager.removeEvent(this);
-        for (Player p : player.getServer().getPlayerList().getPlayers()) {
+
+        // player is null when the event expires naturally (see StonksEventManager#onTick)
+        MinecraftServer server = (player == null) ? ServerLifecycleHooks.getCurrentServer() : player.getServer();
+        if (server == null) return;
+
+        for (Player p : server.getPlayerList().getPlayers()) {
             p.removeEffect(ModMobEffects.LIFE_LINK);
         }
     }
