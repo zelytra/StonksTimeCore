@@ -56,10 +56,11 @@ public class TimerLogic {
             ServerPlayer sPlayer = tryGettingPlayer(ctx.getSource().getServer(), player.getId());
             if (seconds > 0) {
                 account.deposit(seconds* STCConfigServer.CONFIG.TIME_TO_MONEY.getAsInt());
-                TimerHandler.sendInfoPacket(sPlayer, "+"+(seconds*STCConfigServer.CONFIG.TIME_TO_MONEY.getAsInt())+"\u9000");
+                // sPlayer is null for offline players: the time is still added, there is just nobody to notify
+                if (sPlayer != null) TimerHandler.sendInfoPacket(sPlayer, "+"+(seconds*STCConfigServer.CONFIG.TIME_TO_MONEY.getAsInt())+"\u9000");
             } else {
                 account.deduct(-seconds* STCConfigServer.CONFIG.TIME_TO_MONEY.getAsInt(), true);
-                TimerHandler.sendInfoPacket(sPlayer, (seconds*STCConfigServer.CONFIG.TIME_TO_MONEY.getAsInt())+"\u9000");
+                if (sPlayer != null) TimerHandler.sendInfoPacket(sPlayer, (seconds*STCConfigServer.CONFIG.TIME_TO_MONEY.getAsInt())+"\u9000");
             }
             ctx.getSource().sendSuccess(() -> Component.translatable("commands.stonkstimecore.add_time",seconds,player.getName()), false);
         }
