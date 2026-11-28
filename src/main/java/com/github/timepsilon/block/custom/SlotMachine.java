@@ -95,6 +95,12 @@ public class SlotMachine extends Block implements EntityBlock {
             return null;
         }
 
+        // The upper half is placed by setPlacedBy with setBlock, which overwrites anything:
+        // make sure the block above can be replaced (like doors do)
+        if (!level.getBlockState(blockpos.above()).canBeReplaced(context)) {
+            return null;
+        }
+
         return this.defaultBlockState()
                 .setValue(FACING, context.getHorizontalDirection())
                 .setValue(HALF, DoubleBlockHalf.LOWER);
