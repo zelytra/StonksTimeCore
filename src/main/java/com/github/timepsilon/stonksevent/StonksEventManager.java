@@ -6,8 +6,10 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -27,20 +29,29 @@ public class StonksEventManager {
         float toSubtract = tickManager.millisecondsPerTick()/1000f;
 
 
-        Iterator<Map.Entry<AbstractRandomStonksEvent, Float>> mapIterator = currentEventsTimer.entrySet().iterator();
+        // Collect expired events first: stopping an event calls removeEvent(), which mutates the map.
+        // Doing it while iterating throws a ConcurrentModificationException as soon as another event is running.
+        List<AbstractRandomStonksEvent> expired = new ArrayList<>();
 
-        while (mapIterator.hasNext()) {
-            Map.Entry<AbstractRandomStonksEvent, Float> entry = mapIterator.next();
-            entry.setValue(entry.getValue() - toSubtract);
+        // Iterate over a snapshot so that tick() implementations may safely add/remove events
+        for (Map.Entry<AbstractRandomStonksEvent, Float> entry : new ArrayList<>(currentEventsTimer.entrySet())) {
+            AbstractRandomStonksEvent sre = entry.getKey();
+            float remaining = entry.getValue() - toSubtract;
+            currentEventsTimer.computeIfPresent(sre, (k, v) -> remaining);
 
-            if (entry.getKey() instanceof TickableSRE) {
-                ((TickableSRE) entry.getKey()).tick();
+            if (sre instanceof TickableSRE tickable) {
+                tickable.tick();
             }
 
-            if (entry.getValue() < 0) {
-                // This directly removes the event from the list and the list from the map when necessary
-                entry.getKey().stop(null);
+            if (remaining < 0) {
+                expired.add(sre);
             }
+        }
+
+        for (AbstractRandomStonksEvent sre : expired) {
+            sre.stop(null);
+            // Make sure the event is gone even if its onStop() does not remove it
+            currentEventsTimer.remove(sre);
         }
     }
 
