@@ -36,7 +36,9 @@ public class SREMirror extends AbstractRandomStonksEvent {
     @SubscribeEvent
     public static void onEffectRemove(MobEffectEvent.Remove event) {
         if (!(event.getEntity() instanceof Player)) return;
-        if (event.getEffect() != ModMobEffects.MIRROR) return;
+        // Compare the effects themselves: the holder of a reloaded effect (relog, restart) is a
+        // registry reference, not the DeferredHolder, so == / != would never match it
+        if (event.getEffect().value() != ModMobEffects.MIRROR.value()) return;
         if (event.getCure() == null) return;
         event.setCanceled(true);
     }

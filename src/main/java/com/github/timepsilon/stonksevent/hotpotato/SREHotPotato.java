@@ -47,7 +47,9 @@ public class SREHotPotato extends AbstractRandomStonksEvent {
     @SubscribeEvent
     public static void onEffectRemove(MobEffectEvent.Remove event) {
         if (!(event.getEntity() instanceof Player)) return;
-        if (event.getEffect() != ModMobEffects.HOT_POTATO) return;
+        // Compare the effects themselves: the holder of a reloaded effect (relog, restart) is a
+        // registry reference, not the DeferredHolder, so == / != would never match it
+        if (event.getEffect().value() != ModMobEffects.HOT_POTATO.value()) return;
         if (event.getCure() == null) return;
         event.setCanceled(true);
     }
@@ -55,7 +57,7 @@ public class SREHotPotato extends AbstractRandomStonksEvent {
     @SubscribeEvent
     public static void onEffectExpire(MobEffectEvent.Expired event) {
         if (!(event.getEntity() instanceof Player player)) return;
-        if (event.getEffectInstance().getEffect() !=  ModMobEffects.HOT_POTATO) return;
+        if (event.getEffectInstance() == null || event.getEffectInstance().getEffect().value() != ModMobEffects.HOT_POTATO.value()) return;
 
         DamageSource source = new DamageSource(
                 player.level().registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(HOT_POTATO_DAMAGE)
