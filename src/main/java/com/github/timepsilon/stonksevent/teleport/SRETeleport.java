@@ -73,7 +73,8 @@ public class SRETeleport extends AbstractRandomStonksEvent {
         // Getting moving trains
         List<Train> moving = new ArrayList<>();
         for (Train train : Create.RAILWAYS.trains.values()) {
-            if (train.speed > 0.1) moving.add(train);
+            // Only trains in the player's dimension: the player is teleported within their own level
+            if (train.speed > 0.1 && train.getPresentDimensions().contains(level.dimension())) moving.add(train);
         }
 
         if (moving.isEmpty()) return false;
@@ -101,6 +102,9 @@ public class SRETeleport extends AbstractRandomStonksEvent {
                 10,
                 (g,pair) -> pair.getSecond().get(0)
         );
+
+        // A track graph can span several dimensions (portal tracks): check where the scout ended up
+        if (scout.node1 == null || !level.dimension().equals(scout.node1.getLocation().getDimension())) return false;
 
         Vec3 target = scout.getPosition(graph);
 
