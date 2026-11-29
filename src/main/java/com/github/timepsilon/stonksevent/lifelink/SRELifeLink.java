@@ -87,7 +87,16 @@ public class SRELifeLink extends AbstractRandomStonksEvent {
     public static void onPlayerJoin(PlayerEvent.PlayerLoggedInEvent event) {
         Player player = event.getEntity();
 
-        if (!StonksEventManager.isEventRunning(StonksEventType.LIFELINK)) return;
+        if (!StonksEventManager.isEventRunning(StonksEventType.LIFELINK)) {
+            // The effect is saved with the player but the event is not (offline when the event stopped,
+            // server restart...). Remove leftovers from the event, which are the only ambient instances:
+            // the Lifelink spell applies a non-ambient effect that must keep running.
+            MobEffectInstance instance = player.getEffect(ModMobEffects.LIFE_LINK);
+            if (instance != null && instance.isAmbient()) {
+                player.removeEffect(ModMobEffects.LIFE_LINK);
+            }
+            return;
+        }
         applyToAll(player);
     }
 
