@@ -33,7 +33,7 @@ public class CollectorLogic {
     public static int hunt(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
         Collection<ServerPlayer> players = EntityArgument.getPlayers(ctx, "player");
         PlayerOutData out = PlayerOutData.getPlayerOutData(ctx.getSource().getServer());
-        long end = ctx.getSource().getServer().overworld().getGameTime() + STCConfigServer.CONFIG.DEBT_COLLECTOR_NIGHT_DURATION.getAsInt() * 20L;
+        long end = ctx.getSource().getServer().overworld().getGameTime() + STCConfigServer.CONFIG.DEBT_COLLECTOR_NIGHT_DURATION_NOT_BANKRUPT.getAsInt() * 20L;
         for (ServerPlayer player : players) {
             if (out.isOut(player.getUUID())) DebtCollectorManager.startHunt(player, DebtCollectorManager.HuntType.BANKRUPT, -1);
             else DebtCollectorManager.startHunt(player, DebtCollectorManager.HuntType.NIGHT, end);

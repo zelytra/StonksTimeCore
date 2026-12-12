@@ -16,13 +16,18 @@ public class STCConfigServer {
     public final ModConfigSpec.IntValue DT_FOR_LOSE_1HP;
     public final ModConfigSpec.IntValue MAX_HP;
     public final ModConfigSpec.IntValue MIN_HP;
+    public final ModConfigSpec.IntValue DEATH_CAP;
+    public final ModConfigSpec.DoubleValue DEATH_LOSS;
+
+    public final ModConfigSpec.DoubleValue SCT_GOLDEN_TICKET_PROBABILITY;
+    public final ModConfigSpec.DoubleValue SCT_GOLDEN_TICKET_ADDITIONAL_PROBABILITY;
     public final ModConfigSpec.IntValue SCT_REDUCTION_CHARACTERISTIC_AMOUNT;
     public final ModConfigSpec.DoubleValue SCT_REDUCTION_LIMIT_PROPORTION;
     public final ModConfigSpec.IntValue SCT_REDUCTION_TIME;
     public final ModConfigSpec.DoubleValue RANDOMIUM_LOG_MEAN;
     public final ModConfigSpec.DoubleValue RANDOMIUM_LOG_ERROR;
+
     public final ModConfigSpec.IntValue MALUS_AVERAGE_TIME;
-    public final ModConfigSpec.IntValue DEATH_CAP;
     public final ModConfigSpec.DoubleValue TIME_PLAYED_DEBT_TIME;
     public final ModConfigSpec.DoubleValue TIME_PLAYED_DEBT_COEFFICIENT;
     public final ModConfigSpec.DoubleValue BANKRUPT_DEBT_COEFFICIENT;
@@ -32,13 +37,13 @@ public class STCConfigServer {
     public final ModConfigSpec.DoubleValue SELL_MALUS_GRACE;
     public final ModConfigSpec.IntValue BANKRUPTCY_AD_INTERVAL;
     public final ModConfigSpec.BooleanValue DEBT_COLLECTOR_ENABLED;
-    public final ModConfigSpec.IntValue DEBT_COLLECTOR_COOLDOWN;
-    public final ModConfigSpec.IntValue DEBT_COLLECTOR_PENALTY;
+    public final ModConfigSpec.IntValue DEBT_COLLECTOR_COOLDOWN_BANKRUPT;
+    public final ModConfigSpec.IntValue DEBT_COLLECTOR_PENALTY_BANKRUPT;
     public final ModConfigSpec.DoubleValue DEBT_COLLECTOR_NIGHT_CHANCE;
-    public final ModConfigSpec.IntValue DEBT_COLLECTOR_NIGHT_DURATION;
+    public final ModConfigSpec.IntValue DEBT_COLLECTOR_NIGHT_DURATION_NOT_BANKRUPT;
     public final ModConfigSpec.DoubleValue DEBT_COLLECTOR_SPEED;
+    public final ModConfigSpec.IntValue DEBT_COLLECTOR_PENALTY_NOT_BANKRUPT;
 
-    public final ModConfigSpec.DoubleValue DEATH_LOSS;
     public final ModConfigSpec.DoubleValue SRE_GAIN_AMOUNT;
     public final ModConfigSpec.DoubleValue SRE_GAIN_ERROR;
     public final ModConfigSpec.DoubleValue SRE_LOSS_AMOUNT;
@@ -59,8 +64,6 @@ public class STCConfigServer {
     public final ModConfigSpec.IntValue SRE_SHRINKFLATION_DURATION;
     public final ModConfigSpec.DoubleValue SRE_SHRINKFLATION_FACTOR;
     public final ModConfigSpec.IntValue SRE_MIRROR_DURATION;
-    public final ModConfigSpec.DoubleValue SCT_GOLDEN_TICKET_PROBABILITY;
-    public final ModConfigSpec.DoubleValue SCT_GOLDEN_TICKET_ADDITIONAL_PROBABILITY;
 
     public final ModConfigSpec.BooleanValue ENABLE_SQL_STATS;
     public final ModConfigSpec.IntValue BANK_SAVE_INTERVAL_SECONDS;
@@ -86,15 +89,15 @@ public class STCConfigServer {
         SAFE_TIME = builder
                 .comment("Time above which the player starts gaining max HP. (s)")
                 .translation("config.stonkstimecore.safeTime")
-                .defineInRange("safeTime", 6*60*60, 0, Integer.MAX_VALUE);
+                .defineInRange("safeTime", 21600, 0, Integer.MAX_VALUE); // 6h
         DANGER_TIME = builder
                 .comment("Time under which the player starts losing max HP. (s)")
                 .translation("config.stonkstimecore.dangerTime")
-                .defineInRange("dangerTime", 30*60, 0, Integer.MAX_VALUE);
+                .defineInRange("dangerTime", 1800, 0, Integer.MAX_VALUE); // 30mins
         DT_FOR_GAIN_1HP = builder
                 .comment("Time needed to get 1 additional max HP once above safeTime. (s)")
                 .translation("config.stonkstimecore.dtForGain1HP")
-                .defineInRange("dtForGain1HP", 2*60*60, 1, Integer.MAX_VALUE);
+                .defineInRange("dtForGain1HP", 3600, 1, Integer.MAX_VALUE);
         DT_FOR_LOSE_1HP = builder
                 .comment("Time needed to lose 1 additional max HP once below dangerTime. (s)")
                 .translation("config.stonkstimecore.dtForLose1HP")
@@ -115,6 +118,16 @@ public class STCConfigServer {
                 .comment("Maximum amount of time that can be lost on death, in seconds")
                 .translation("config.stonkstimecore.deathCap")
                 .defineInRange("deathCap", 3600, 0, Integer.MAX_VALUE);
+
+        builder.translation("config.stonkstimecore.selling").push("SCT Selling");
+        SCT_GOLDEN_TICKET_PROBABILITY = builder
+                .comment("Probability for a single item to turn into a golden ticket upon deconstruction.")
+                .translation("config.stonkstimecore.goldenTicketProbability")
+                .defineInRange("goldenTicketProbability", 0.0002, 0, 1);
+        SCT_GOLDEN_TICKET_ADDITIONAL_PROBABILITY = builder
+                .comment("Max additional probability for a single item to turn into a golden ticket upon deconstruction, based on the Item's price.")
+                .translation("config.stonkstimecore.goldenTicketAdditionalProbability")
+                .defineInRange("goldenTicketAdditionalProbability", 0.0008, 0, 1);
         SCT_REDUCTION_CHARACTERISTIC_AMOUNT = builder
                 .comment("For an item with a default SCT of 1, how many items should be sold before losing 50% of the price compared to the minimum?")
                 .translation("config.stonkstimecore.SCTReductionCharacteristicAmount")
@@ -135,6 +148,8 @@ public class STCConfigServer {
                 .comment("When converting randomium, what is the standard deviation of the conversion value, in log scale.")
                 .translation("config.stonkstimecore.RandomiumLogStd")
                 .defineInRange("randomiumLogStd",0.8f, 0.00001f,3.5f);
+
+        builder.translation("config.stonkstimecore.bankrupt").push("Bankrupt");
         MALUS_AVERAGE_TIME = builder
                 .comment("How long, in seconds, should a malus apply to a bankrupt player on average.")
                 .translation("config.stonkstimecore.malusTime")
@@ -175,19 +190,23 @@ public class STCConfigServer {
                 .comment("Whether the Debt Collector hunts bankrupt players (and, some nights, players that are not bankrupt yet).")
                 .translation("config.stonkstimecore.debtCollectorEnabled")
                 .define("debtCollectorEnabled", true);
-        DEBT_COLLECTOR_COOLDOWN = builder
+        DEBT_COLLECTOR_COOLDOWN_BANKRUPT = builder
                 .comment("Average time, in seconds, before the Debt Collector comes for a bankrupt player, after going bankrupt or after its last catch. The actual delay is drawn between 50% and 150% of this value.")
                 .translation("config.stonkstimecore.debtCollectorCooldown")
-                .defineInRange("debtCollectorCooldown", 1200, 10, Integer.MAX_VALUE);
-        DEBT_COLLECTOR_PENALTY = builder
-                .comment("Time, in seconds, added to the debt of a caught bankrupt player, or taken from the account of a caught player that is not bankrupt.")
-                .translation("config.stonkstimecore.debtCollectorPenalty")
-                .defineInRange("debtCollectorPenalty", 7200, 0, Integer.MAX_VALUE);
+                .defineInRange("debtCollectorCooldown", 1800, 10, Integer.MAX_VALUE);
+        DEBT_COLLECTOR_PENALTY_BANKRUPT = builder
+                .comment("Time, in seconds, added to the debt of a caught bankrupt player.")
+                .translation("config.stonkstimecore.debtCollectorBankruptPenalty")
+                .defineInRange("debtCollectorBankruptPenalty", 3600, 0, Integer.MAX_VALUE);
+        DEBT_COLLECTOR_PENALTY_NOT_BANKRUPT = builder
+                .comment("Time, in seconds, subtracted from a non bankrupt player when caught.")
+                .translation("config.stonkstimecore.debtCollectorNonBankruptPenalty")
+                .defineInRange("debtCollectorNonBankruptPenalty", 7200, 0, Integer.MAX_VALUE);
         DEBT_COLLECTOR_NIGHT_CHANCE = builder
                 .comment("Chance, each night, that the Debt Collector hunts a random player that is not bankrupt. 0 turns the night hunts off.")
                 .translation("config.stonkstimecore.debtCollectorNightChance")
-                .defineInRange("debtCollectorNightChance", 0.2, 0, 1);
-        DEBT_COLLECTOR_NIGHT_DURATION = builder
+                .defineInRange("debtCollectorNightChance", 0.1, 0, 1);
+        DEBT_COLLECTOR_NIGHT_DURATION_NOT_BANKRUPT = builder
                 .comment("How long, in seconds, a night hunt lasts before the Debt Collector gives up.")
                 .translation("config.stonkstimecore.debtCollectorNightDuration")
                 .defineInRange("debtCollectorNightDuration", 600, 10, Integer.MAX_VALUE);
@@ -201,14 +220,6 @@ public class STCConfigServer {
         builder.pop();
         builder.translation("config.stonkstimecore.sre").push("SRE");
 
-        SCT_GOLDEN_TICKET_PROBABILITY = builder
-                .comment("Probability for a single item to turn into a golden ticket upon deconstruction.")
-                .translation("config.stonkstimecore.goldenTicketProbability")
-                .defineInRange("goldenTicketProbability", 0.0002, 0, 1);
-        SCT_GOLDEN_TICKET_ADDITIONAL_PROBABILITY = builder
-                .comment("Max additional probability for a single item to turn into a golden ticket upon deconstruction, based on the Item's price.")
-                .translation("config.stonkstimecore.goldenTicketAdditionalProbability")
-                .defineInRange("goldenTicketAdditionalProbability", 0.0008, 0, 1);
         SRE_GAIN_AMOUNT = builder
                 .comment("Average amount of time (in seconds) gained for event WinMoney.")
                 .translation("config.stonkstimecore.sre.gainAmount")
@@ -303,7 +314,7 @@ public class STCConfigServer {
                 .comment("Cron interval (wall-clock seconds) for periodic bank balance snapshots to SQLite.",
                         "Uses a background scheduler, not server ticks. Minimum 1 second.")
                 .translation("config.stonkstimecore.database.bankSaveIntervalSeconds")
-                .defineInRange("bankSaveIntervalSeconds", 1, 1, Integer.MAX_VALUE);
+                .defineInRange("bankSaveIntervalSeconds", 10, 1, Integer.MAX_VALUE);
         GRAFANA_SNAPSHOT_INTERVAL_SECONDS = builder
                 .comment("Cron interval (wall-clock seconds) for writing a non-WAL copy of the database",
                         "(stonkstime-export.db) that Grafana can read. The live DB uses WAL, whose shared",

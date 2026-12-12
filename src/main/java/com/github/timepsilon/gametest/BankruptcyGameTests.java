@@ -225,7 +225,7 @@ public class BankruptcyGameTests {
                 .thenWaitUntil(() -> check(!player.isAlive(), "the caught player must die"))
                 .thenExecute(() -> {
                     float added = (debt.getDebt(player.getUUID()) - before[0]) / STCConfigServer.CONFIG.TIME_TO_MONEY.getAsInt();
-                    check(added >= STCConfigServer.CONFIG.DEBT_COLLECTOR_PENALTY.getAsInt(), "the penalty must be added to the debt, added " + added);
+                    check(added >= STCConfigServer.CONFIG.DEBT_COLLECTOR_PENALTY_BANKRUPT.getAsInt(), "the penalty must be added to the debt, added " + added);
                     check(DebtCollectorManager.getHunt(player.getUUID()) == null, "the hunt must end once caught");
                     check(!collector[0].isAlive(), "the collector must vanish");
                     check(DebtData.getPlayerDebtData(player.server).getBankruptAmount(player.getUUID()) == 1, "being caught must not count a bankruptcy");
@@ -241,7 +241,7 @@ public class BankruptcyGameTests {
         ServerPlayer player = mockPlayer(helper, UUID.randomUUID(), "qualif_night");
         helper.onEachTick(() -> { if (player.isAlive()) player.doTick(); });
         PlayerOutData out = PlayerOutData.getPlayerOutData(helper.getLevel().getServer());
-        int penalty = STCConfigServer.CONFIG.DEBT_COLLECTOR_PENALTY.getAsInt() * STCConfigServer.CONFIG.TIME_TO_MONEY.getAsInt();
+        int penalty = STCConfigServer.CONFIG.DEBT_COLLECTOR_PENALTY_BANKRUPT.getAsInt() * STCConfigServer.CONFIG.TIME_TO_MONEY.getAsInt();
 
         helper.startSequence()
                 .thenExecute(() -> {

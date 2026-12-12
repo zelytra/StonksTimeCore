@@ -29,6 +29,8 @@
   "sounds.stonkstimecore.slot_machine.spinning" : "Machine à Sous Allumée",
   "sounds.stonkstimecore.teru_teru_bozu.use" : "Le ciel s'éclaircit",
 
+  "entity.stonkstimecore.debt_collector" : "Collecteur de Dettes",
+
   "error.stonkstimecore.banking_while_out" : "Banque non disponible aux joueurs en banqueroute.",
 
   "commands.stonkstimecore.generate_equivalency" : "Liste d'Items et dictionnaire de Recipe ont été sauvegardé dans le dossier world",
@@ -50,6 +52,10 @@
   "commands.stonkstimecore.remove_event" : "Suppression de l'événement %s pour le joueur %s",
   "commands.stonkstimecore.add_event_fail" : "Échec lors de l'ajout de l'événement. Le joueur est peut être hors ligne",
   "commands.stonkstimecore.remove_event_fail" : "Échec lors de la suppression de l'événement. Le joueur est peut être hors ligne",
+  "commands.stonkstimecore.collector_hunt" : "Le Collecteur de Dettes vient pour %s",
+  "commands.stonkstimecore.collector_dismissed" : "Le Collecteur de Dettes laisse %s tranquille",
+  "commands.stonkstimecore.collector_get" : "%s : chasse %s, prochaine chasse en banqueroute dans %s",
+  "commands.stonkstimecore.ad_shown" : "Pub affichée à %s",
 
   "info.stonkstimecore.player_is_out" : "[!] %s est arrivé à court de temps!",
   "info.stonkstimecore.self_is_out" : "Tu es désormais en banqueroute . Tu ne pourras plus interagir avec tes comptes bancaires.",
@@ -60,6 +66,10 @@
   "info.stonkstimecore.malus_effect" : "Tu viens d'être maudit par l'effet %s!",
   "info.stonkstimecore.out_of_time" : "Tu es presque banqueroute!!!",
   "info.stonkstimecore.confiscated" : "Tes items sont verrouillés! Rembourses tes dettes pour les récupérer.",
+  "info.stonkstimecore.debt_collector.run" : "COURS",
+  "info.stonkstimecore.debt_collector.run_subtitle" : "Il vient t'encaisser",
+  "info.stonkstimecore.debt_collector.caught" : "Le Collecteur de Dettes t'a eu : %s de plus à rembourser.",
+  "info.stonkstimecore.debt_collector.gave_up" : "Les pas s'éloignent. Il reviendra une autre nuit.",
 
   "sre.stonkstimecore.generic.starting" : "%s a parrié pour %s!",
   "sre.stonkstimecore.generic.stopping" : "%s prend fin...",
@@ -133,6 +143,8 @@
   "death.attack.stonkstimecore.lifelink" : "%s est mort par lien de vie!",
   "death.attack.stonkstimecore.time" : "%s a succombé au fleuve du temps",
   "death.attack.stonkstimecore:eldritch_magic" : "%s est banqueroute",
+  "death.attack.stonkstimecore.debt_collector" : "%1$s a été capturé par le Collecteur de Dettes",
+  "death.attack.stonkstimecore.debt_collector.player" : "%1$s a été capturé par le Collecteur de Dettes",
 
   "school.stonkstimecore.time" : "Temps",
 
@@ -167,7 +179,6 @@
   "book.stonkstimecore.guide.name" : "Guide de StonksLand",
   "book.stonkstimecore.guide.landing" : "Bienvenue sur $(l)StonksLand$() ! Ici, $(l)le temps, c’est de l’argent$() : votre compte bancaire est votre temps de vie. Ce livre explique comment gagner du temps, ce qui arrive quand il s’épuise, et comment StonksTimeCore interagit avec le modpack.",
 
-  "commands.stonkstimecore.ad_shown" : "Pub affichée à %s",
   "ad.stonkstimecore.tag" : "PUBLICITÉ",
   "ad.stonkstimecore.refused" : "Offre réservée aux joueurs solvables",
   "ad.stonkstimecore.loan.title" : "PRÊT EXPRESS TEMPOREL",
@@ -181,7 +192,7 @@
   "ad.stonkstimecore.ticket.badge" : "JACKPOT",
   "ad.stonkstimecore.ticket.fine" : "*Les chances de gain ne sont pas garanties. Rien ne l'est d'ailleurs.",
   "ad.stonkstimecore.coach.title" : "DEVENEZ RICHE EN 3 JOURS",
-  "ad.stonkstimecore.coach.slogan" : "Ma méthode secrète pour vendre de la terre au prix du diamant. Des milliers d'élèves !",
+  "ad.stonkstimecore.coach.slogan" : "Ma méthode secrète pour vendre de la terre au prix du diamant. Des milliers d'adeptes de ma méthode !",
   "ad.stonkstimecore.coach.cta" : "J'ACCÈDE À LA FORMATION",
   "ad.stonkstimecore.coach.badge" : "-99 %",
   "ad.stonkstimecore.coach.fine" : "*Résultats non représentatifs. Le coach est aussi en banqueroute.",
@@ -284,22 +295,5 @@
   "ad.stonkstimecore.captcha.patience.hold" : "MAINTENIR",
   "ad.stonkstimecore.captcha.patience.holding" : "Ne lâchez pas...",
   "ad.stonkstimecore.captcha.patience.dropped" : "Connexion perdue. Veuillez recommencer.",
-  "ad.stonkstimecore.captcha.patience.released" : "Vous avez lâché. Tout est à refaire.",
-  "entity.stonkstimecore.debt_collector" : "Collecteur de Dettes",
-  "death.attack.stonkstimecore.debt_collector" : "%1$s a été recouvré par le Collecteur de Dettes",
-  "death.attack.stonkstimecore.debt_collector.player" : "%1$s a été recouvré par le Collecteur de Dettes",
-  "info.stonkstimecore.debt_collector.run" : "COURS",
-  "info.stonkstimecore.debt_collector.run_subtitle" : "Il est venu encaisser",
-  "info.stonkstimecore.debt_collector.caught" : "Le Collecteur de Dettes t'a eu : %s de plus à rembourser.",
-  "info.stonkstimecore.debt_collector.gave_up" : "Les pas s'éloignent. Il reviendra une autre nuit.",
-  "commands.stonkstimecore.collector_hunt" : "Le Collecteur de Dettes vient pour %s",
-  "commands.stonkstimecore.collector_dismissed" : "Le Collecteur de Dettes laisse %s tranquille",
-  "commands.stonkstimecore.collector_get" : "%s : chasse %s, prochaine chasse en banqueroute dans %s",
-  "config.stonkstimecore.bankruptcyAdInterval" : "bankruptcyAdInterval",
-  "config.stonkstimecore.debtCollectorEnabled" : "debtCollectorEnabled",
-  "config.stonkstimecore.debtCollectorCooldown" : "debtCollectorCooldown",
-  "config.stonkstimecore.debtCollectorPenalty" : "debtCollectorPenalty",
-  "config.stonkstimecore.debtCollectorNightChance" : "debtCollectorNightChance",
-  "config.stonkstimecore.debtCollectorNightDuration" : "debtCollectorNightDuration",
-  "config.stonkstimecore.debtCollectorSpeed" : "debtCollectorSpeed"
+  "ad.stonkstimecore.captcha.patience.released" : "Vous avez lâché. Tout est à refaire."
 }

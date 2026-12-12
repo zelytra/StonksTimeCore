@@ -29,6 +29,8 @@
   "sounds.stonkstimecore.slot_machine.spinning" : "Slot Machine Spinning",
   "sounds.stonkstimecore.teru_teru_bozu.use" : "Sky clears up",
 
+  "entity.stonkstimecore.debt_collector" : "Debt Collector",
+
   "error.stonkstimecore.banking_while_out" : "Bank is unavailable to bankrupt players",
 
   "commands.stonkstimecore.generate_equivalency" : "Item list and Recipe dict have been saved in your world folder",
@@ -51,6 +53,10 @@
   "commands.stonkstimecore.add_event_fail" : "Failed to add event. Player might not be online",
   "commands.stonkstimecore.remove_event_fail" : "Failed to remove event. Player might not be online",
   "commands.stonkstimecore.toggle_timer" : "Timers have been set to %s",
+  "commands.stonkstimecore.collector_hunt" : "The Debt Collector is coming for %s",
+  "commands.stonkstimecore.collector_dismissed" : "The Debt Collector left %s alone",
+  "commands.stonkstimecore.collector_get" : "%s: hunt %s, next bankrupt hunt in %s",
+  "commands.stonkstimecore.ad_shown" : "Showed an ad to %s",
 
   "info.stonkstimecore.player_is_out" : "[!] %s has run out of time!",
   "info.stonkstimecore.self_is_out" : "You are now bankrupt. You will no longer be able to interact with your bank account.",
@@ -61,6 +67,10 @@
   "info.stonkstimecore.malus_effect" : "You just got cursed by the %s effect!",
   "info.stonkstimecore.out_of_time" : "You're almost bankrupt!!!",
   "info.stonkstimecore.confiscated" : "Your items have been vaulted! Pay your debts to get them back.",
+  "info.stonkstimecore.debt_collector.run" : "RUN",
+  "info.stonkstimecore.debt_collector.run_subtitle" : "It has come to collect",
+  "info.stonkstimecore.debt_collector.caught" : "The Debt Collector got you: You lost an additional time of %s.",
+  "info.stonkstimecore.debt_collector.gave_up" : "The footsteps fade away. It will be back another night.",
 
   "sre.stonkstimecore.generic.starting" : "%s has gambled for %s!",
   "sre.stonkstimecore.generic.stopping" : "%s is ending...",
@@ -113,6 +123,9 @@
   "config.stonkstimecore.dangerTime": "dangerTime",
   "config.stonkstimecore.dtForLose1HP": "dtForLose1HP",
   "config.stonkstimecore.deathLoss" : "deathLoss",
+  "config.stonkstimecore.deathCap" : "deathCap",
+
+  "config.stonkstimecore.selling" : "SCT Selling",
   "config.stonkstimecore.goldenTicketProbability" : "goldenTicketProbability",
   "config.stonkstimecore.goldenTicketAdditionalProbability" : "goldenTicketAdditionalProbability",
   "config.stonkstimecore.SCTReductionLimitProportion" : "SCTReductionLimitProportion",
@@ -120,7 +133,8 @@
   "config.stonkstimecore.SCTReductionTime" : "SCTReductionTime",
   "config.stonkstimecore.randomiumLogMean" : "randomiumLogMean",
   "config.stonkstimecore.randomiumLogStd" : "randomiumLogStd",
-  "config.stonkstimecore.deathCap" : "deathCap",
+
+  "config.stonkstimecore.bankrupt" : "Bankrupt",
   "config.stonkstimecore.malusTime" : "malusTime",
   "config.stonkstimecore.timePlayedDebtTime" : "timePlayedDebtTime",
   "config.stonkstimecore.timePlayedDebtFactor" : "timePlayedDebtFactor",
@@ -129,6 +143,13 @@
   "config.stonkstimecore.gracePeriodFreeMoney" : "gracePeriodFreeMoney",
   "config.stonkstimecore.graceDuration" : "graceDuration",
   "config.stonkstimecore.graceSellMalus" : "graceSellMalus",
+  "config.stonkstimecore.bankruptcyAdInterval" : "bankruptcyAdInterval",
+  "config.stonkstimecore.debtCollectorEnabled" : "debtCollectorEnabled",
+  "config.stonkstimecore.debtCollectorCooldown" : "debtCollectorCooldown",
+  "config.stonkstimecore.debtCollectorPenalty" : "debtCollectorPenalty",
+  "config.stonkstimecore.debtCollectorNightChance" : "debtCollectorNightChance",
+  "config.stonkstimecore.debtCollectorNightDuration" : "debtCollectorNightDuration",
+  "config.stonkstimecore.debtCollectorSpeed" : "debtCollectorSpeed",
 
   "config.stonkstimecore.sre" : "Stonks Random Events",
   "config.stonkstimecore.sre.gainAmount" : "gainAmount",
@@ -195,6 +216,8 @@
   "death.attack.stonkstimecore.lifelink" : "%s died from a lifelink!",
   "death.attack.stonkstimecore.time" : "%s has succumbed to the flow of time",
   "death.attack.stonkstimecore:eldritch_magic" : "%s got bankrupted",
+  "death.attack.stonkstimecore.debt_collector" : "%1$s was collected by the Debt Collector",
+  "death.attack.stonkstimecore.debt_collector.player" : "%1$s was collected by the Debt Collector",
 
   "school.stonkstimecore.time" : "Time",
 
@@ -229,7 +252,6 @@
   "book.stonkstimecore.guide.name" : "StonksLand Guide",
   "book.stonkstimecore.guide.landing" : "Welcome to $(l)StonksLand$()! Here, $(l)time is money$(): your bank account is your lifetime. This book explains how to earn time, what happens when it runs out, and how StonksTimeCore interacts with the modpack.",
 
-  "commands.stonkstimecore.ad_shown" : "Showed an ad to %s",
   "ad.stonkstimecore.tag" : "ADVERTISEMENT",
   "ad.stonkstimecore.refused" : "Offer reserved for solvent players",
   "ad.stonkstimecore.loan.title" : "EXPRESS TIME LOAN",
@@ -346,22 +368,5 @@
   "ad.stonkstimecore.captcha.patience.hold" : "HOLD",
   "ad.stonkstimecore.captcha.patience.holding" : "Don't let go...",
   "ad.stonkstimecore.captcha.patience.dropped" : "Connection lost. Please start over.",
-  "ad.stonkstimecore.captcha.patience.released" : "You let go. Start over.",
-  "entity.stonkstimecore.debt_collector" : "Debt Collector",
-  "death.attack.stonkstimecore.debt_collector" : "%1$s was collected by the Debt Collector",
-  "death.attack.stonkstimecore.debt_collector.player" : "%1$s was collected by the Debt Collector",
-  "info.stonkstimecore.debt_collector.run" : "RUN",
-  "info.stonkstimecore.debt_collector.run_subtitle" : "It has come to collect",
-  "info.stonkstimecore.debt_collector.caught" : "The Debt Collector got you: %s added to what you owe.",
-  "info.stonkstimecore.debt_collector.gave_up" : "The footsteps fade away. It will be back another night.",
-  "commands.stonkstimecore.collector_hunt" : "The Debt Collector is coming for %s",
-  "commands.stonkstimecore.collector_dismissed" : "The Debt Collector left %s alone",
-  "commands.stonkstimecore.collector_get" : "%s: hunt %s, next bankrupt hunt in %s",
-  "config.stonkstimecore.bankruptcyAdInterval" : "bankruptcyAdInterval",
-  "config.stonkstimecore.debtCollectorEnabled" : "debtCollectorEnabled",
-  "config.stonkstimecore.debtCollectorCooldown" : "debtCollectorCooldown",
-  "config.stonkstimecore.debtCollectorPenalty" : "debtCollectorPenalty",
-  "config.stonkstimecore.debtCollectorNightChance" : "debtCollectorNightChance",
-  "config.stonkstimecore.debtCollectorNightDuration" : "debtCollectorNightDuration",
-  "config.stonkstimecore.debtCollectorSpeed" : "debtCollectorSpeed"
+  "ad.stonkstimecore.captcha.patience.released" : "You let go. Start over."
 }

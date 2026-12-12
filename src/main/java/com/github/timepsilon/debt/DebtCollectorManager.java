@@ -206,11 +206,11 @@ public final class DebtCollectorManager {
         if (candidates.isEmpty()) return;
 
         ServerPlayer target = candidates.get(random.nextInt(candidates.size()));
-        startHunt(target, HuntType.NIGHT, now + STCConfigServer.CONFIG.DEBT_COLLECTOR_NIGHT_DURATION.getAsInt() * 20L);
+        startHunt(target, HuntType.NIGHT, now + STCConfigServer.CONFIG.DEBT_COLLECTOR_NIGHT_DURATION_NOT_BANKRUPT.getAsInt() * 20L);
     }
 
     private static long cooldown(RandomSource random) {
-        return (long) (STCConfigServer.CONFIG.DEBT_COLLECTOR_COOLDOWN.getAsInt() * 20L * (0.5 + random.nextDouble()));
+        return (long) (STCConfigServer.CONFIG.DEBT_COLLECTOR_COOLDOWN_BANKRUPT.getAsInt() * 20L * (0.5 + random.nextDouble()));
     }
 
     /** Creative and spectator players are left alone */
@@ -347,8 +347,11 @@ public final class DebtCollectorManager {
         collector.discard();
         if (hunt == null) return;
 
-        int penalty = STCConfigServer.CONFIG.DEBT_COLLECTOR_PENALTY.getAsInt() * STCConfigServer.CONFIG.TIME_TO_MONEY.getAsInt();
-        if (PlayerOutData.getPlayerOutData(server).isOut(player.getUUID())) {
+        boolean isOut = PlayerOutData.getPlayerOutData(server).isOut(player.getUUID());
+        int penalty = isOut
+                ? STCConfigServer.CONFIG.DEBT_COLLECTOR_PENALTY_BANKRUPT.getAsInt() * STCConfigServer.CONFIG.TIME_TO_MONEY.getAsInt()
+                : STCConfigServer.CONFIG.DEBT_COLLECTOR_PENALTY_NOT_BANKRUPT.getAsInt() * STCConfigServer.CONFIG.TIME_TO_MONEY.getAsInt();
+        if (isOut) {
             DebtData.getPlayerDebtData(server).addDebt(player.getUUID(), penalty);
         } else {
             // Taken before the death: a player left with nothing goes bankrupt when dying
@@ -363,7 +366,7 @@ public final class DebtCollectorManager {
         player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, SCREAMER_TICKS + 20, 0, false, false, false));
         PENDING_DEATHS.put(player.getUUID(), server.overworld().getGameTime() + SCREAMER_TICKS);
         player.sendSystemMessage(Component.translatable("info.stonkstimecore.debt_collector.caught",
-                        TimeUtils.secondsToTime(STCConfigServer.CONFIG.DEBT_COLLECTOR_PENALTY.getAsInt()))
+                        TimeUtils.secondsToTime(penalty / STCConfigServer.CONFIG.TIME_TO_MONEY.getAsInt()))
                 .withStyle(ChatFormatting.DARK_RED));
 
         // The next visit, if still bankrupt

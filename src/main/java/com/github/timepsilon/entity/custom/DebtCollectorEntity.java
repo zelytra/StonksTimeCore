@@ -53,8 +53,8 @@ public class DebtCollectorEntity extends PathfinderMob {
     private static final double STUCK_MIN_MOVE = 1.5;
     /** Stuck this many times: walls no longer stop it, hiding in a box of blocks does not save the player */
     private static final int STUCK_BEFORE_PHASING = 2;
-    /** Blocks per tick when walking through walls (about a zombie walking) */
-    private static final double PHASING_SPEED = 0.11;
+    /** Blocks per tick when walking through walls */
+    private static final double PHASING_SPEED = 0.1;
 
     @Nullable
     private UUID targetId;

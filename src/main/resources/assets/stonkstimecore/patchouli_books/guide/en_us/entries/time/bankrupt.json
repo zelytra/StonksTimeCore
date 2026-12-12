@@ -12,7 +12,7 @@
     {
       "type": "patchouli:text",
       "title": "Bankrupt",
-      "text": "Dying with $(4)0s$() makes you $(4)bankrupt$():$(li)a $(l)debt$() starts, based on your play time and past bankruptcies;$(li)it grows with interest while you play;$(li)your whole inventory is pawned in a $(l)Vault$()."
+      "text": "Dying with $(4)0s$() makes you $(4)bankrupt$():$(li)a $(l)debt$() starts, based on your play time and past bankruptcies;$(li)it grows with interest while you play;$(li)your whole inventory is pawned in a $(l)Vault$(). Death, however, no longer makes you lose money. Elytra flight gets disabled and you get random maluses every 10mins."
     },
     {
       "type": "patchouli:text",
@@ -22,12 +22,12 @@
     {
       "type": "patchouli:text",
       "title": "The Collector",
-      "text": "A man in a suit sometimes shows up on the horizon and walks to you. Only you can see him. He cannot die, and walls do not stop him. If he catches you, you die and your debt grows by $(4)2h$(). When you read $(4)RUN$(), it is too late to think.$(br2)Some nights, he also comes for those who are not bankrupt yet."
+      "text": "A man in a suit sometimes shows up on the horizon and walks to you. Only you can see him. He cannot die, walls do not stop him and won't abandon until he gets to you. If he catches you, you die and your debt grows by $(4)1h$(). When you read $(4)RUN$(), it is too late to think.$(br2)Some nights, he also comes for those who are not bankrupt yet, taking $(4)2h$() instead (in addition to the usual death penalty)."
     },
     {
       "type": "patchouli:text",
       "title": "Getting Out",
-      "text": "Once the debt is paid back, you get $(l)30 min$() for free, the Vault unlocks (right click to get everything back) and the maluses are lifted. For $(l)4h$(), the bank does not trust you: your sales give $(4)20%%$() less."
+      "text": "Once the debt is paid back, you get $(l)30 min$() for free, the Vault unlocks (right click to get everything back) and the maluses are lifted. For $(l)4h$(), the bank no longer trusts you: your sales give $(4)20%%$() less."
     },
     {
       "type": "patchouli:text",

@@ -351,7 +351,8 @@ abstract class AdCaptcha {
     /** Type the wobbly text. The text is a confession */
     private static final class Typing extends AdCaptcha {
         private static final int[] PASTELS = {0xFFFF8A80, 0xFFFFD180, 0xFFFFFF8D, 0xFFCCFF90, 0xFF84FFFF, 0xFF82B1FF, 0xFFB388FF, 0xFFFF80AB};
-        private static final String[] WORDS = {"jesuisfauche", "vivelesfrais", "4foisplusvite", "jaimelesdettes", "mercibanquier"};
+        private static final String[] WORDS = {"jesuisfauche", "vivelesfrais", "donnezatim", "jaimelesdettes", "mercibanquier",
+                "fautpayerlurssaf", "trouvesunvraimetier", "getfisced", "cemessageestvraimentlongdisdonc","controlefiscal"};
         private String word = WORDS[random.nextInt(WORDS.length)];
         private String input = "";
 
@@ -394,7 +395,7 @@ abstract class AdCaptcha {
 
         @Override
         boolean typed(char character) {
-            if (input.length() < 20 && Character.isLetterOrDigit(character)) input += Character.toLowerCase(character);
+            if (input.length() < 40 && Character.isLetterOrDigit(character)) input += Character.toLowerCase(character);
             return true;
         }
 

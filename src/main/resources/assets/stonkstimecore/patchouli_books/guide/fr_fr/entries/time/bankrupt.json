@@ -7,7 +7,7 @@
     {
       "type": "patchouli:text",
       "title": "Mort",
-      "text": "Chaque mort coûte $(l)10 %%$() de votre argent (1 h au plus), qui drop sous forme de pièces autour de vous. Pour une mort normale, seuls $(l)25 %%$() de l'argent perdu drop au sol, mais chaque niveau de looting ajoute $(l)+25 %%$()."
+      "text": "Chaque mort coûte $(l)10 %%$() de votre argent (1 h au plus), qui drop sous forme de pièces autour de vous. Pour une mort normale, seuls $(l)25 %%$() de l'argent perdu drop au sol, mais chaque niveau de looting ajoute $(l)+25 %%$(). La mort, en revanche, ne vous fait plus perdre d'argent. Les élytres sont désactivées et toutes les 10min en moyenne, vous recevez un malus au hasard."
     },
     {
       "type": "patchouli:text",
@@ -22,7 +22,7 @@
     {
       "type": "patchouli:text",
       "title": "Le Collecteur",
-      "text": "Un homme en costume apparaît parfois à l'horizon et marche vers vous. Vous seul le voyez. Il ne meurt pas, et les murs ne l'arrêtent pas. S'il vous attrape, vous mourez et votre dette augmente de $(4)2 h$(). Quand vous lisez $(4)COURS$(), il est trop tard pour réfléchir.$(br2)Certaines nuits, il vient aussi pour ceux qui ne sont pas encore en faillite."
+      "text": "Un homme en costume apparaît parfois à l'horizon et marche vers vous. Vous seul le voyez. Il ne meurt pas, les murs ne l'arrêtent pas et n'abandonne jamais. S'il vous attrape, vous mourez et votre dette augmente de $(4)1h$(). Lorsque vous lisez $(4)COURS$(), il est trop tard pour réfléchir.$(br2)Certaines nuits, il vient aussi pour ceux qui ne sont pas encore en faillite, leur prenant $(4)2h$() à la place (en plus du penalty de mort habituel)."
     },
     {
       "type": "patchouli:text",

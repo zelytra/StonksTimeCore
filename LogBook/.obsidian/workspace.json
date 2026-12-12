@@ -64,7 +64,7 @@
             }
           }
         ],
-        "currentTab": 3
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -187,7 +187,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "StonksTimeCore/Bankrupt/Sortir de la Banqueroute.md",
+                "file": "StonksTimeCore/Bankrupt/Pendant la Banqueroute.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -215,12 +215,12 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "b50b320eac9df053",
+  "active": "283bd3d0f521dbae",
   "lastOpenFiles": [
-    "StonksTimeCore/Bankrupt/Activation Banqueroute.md",
     "StonksTimeCore/Bankrupt/Sortir de la Banqueroute.md",
-    "StonksTimeCore/Bankrupt/Pendant la Banqueroute.md",
+    "StonksTimeCore/Bankrupt/Activation Banqueroute.md",
     "StonksTimeCore/Bankrupt/Comment Rendre la banqueroute plus dangereuse.md",
+    "StonksTimeCore/Bankrupt/Pendant la Banqueroute.md",
     "StonksTimeCore/SCT.md",
     "StonksTimeCore/Bankrupt",
     "StonksTimeCore/Coins/M-Doubloon/300px-Gold_Pile_Single_Icon.png",
