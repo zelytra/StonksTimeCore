@@ -281,7 +281,7 @@ public class StonksTemporalChronoscopeEntity extends KineticBlockEntity implemen
         int n = itemStack.getCount();
         if (sct != null) { // Removes the item if it has a SCT value and add it to total
             float amount;
-            if (sct.SCT() > 0) {
+            if (sct.SCT() >= 0) {
                 amount = computeReducingAmount(itemStack.getItem(), sct.SCT(), n);
                 // Updating amount
                 SCTManager.AMOUNT_MAP.merge(itemStack.getItem(), n, Integer::sum);
@@ -291,8 +291,10 @@ public class StonksTemporalChronoscopeEntity extends KineticBlockEntity implemen
                                 sct.SCT(),
                                 SCTManager.AMOUNT_MAP.get(itemStack.getItem())));
 
-            } else {
+            } else if (sct.SCT() == -1) {
                 amount = computeRandomAmount(n);
+            } else {
+                amount = 0;
             }
             itemStack.setCount(0);
             return amount;
